@@ -126,7 +126,7 @@ h2{font:italic 400 clamp(36px,10vw,46px)/1.12 var(--serif);color:var(--maroon);m
 .to{font:400 30px/1.2 var(--script);color:var(--maroon);margin:12px 0 0;overflow-wrap:anywhere}
 </style>
 <div class="icard">
-  <p class="gur rv" lang="pa" style="font-size:17px;line-height:1.9;color:var(--gold-d)">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥<br>ਲੱਖ ਖੁਸੀਆ ਪਾਤਿਸਾਹੀਆ, ਜੇ ਸਤਿਗੁਰ ਨਦਰਿ ਕਰੇਇ ॥</p>
+  <p class="gur rv" lang="pa" style="font-size:17px;line-height:1.9;color:var(--gold-d)">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥<br>ਲਖ ਖੁਸੀਆ ਪਾਤਿਸਾਹੀਆ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥</p>
   <p class="to rv d1" id="heroTo" hidden></p>
   <p class="host rv d1">S. Inder Singh</p>
   <p class="caps rv d2">solicits your gracious presence on the auspicious occasion of the wedding ceremony of his loving grandson</p>
@@ -284,6 +284,7 @@ textarea.inp{min-height:96px;padding:10px 2px;resize:vertical;line-height:1.4}
 <style>
 .end .thanks{font-style:italic;font-size:22px;margin:14px 0 4px}
 .end .love{font:italic 500 25px/1.4 var(--serif);color:var(--maroon);margin:22px 0 0}
+.end .love b{display:inline-block;margin-top:4px;font:700 32px/1.3 var(--serif);font-style:normal;letter-spacing:.04em}
 .end .btn{margin-top:26px}
 .foot{margin-top:38px;font:400 11px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-d)}
 </style>
@@ -292,7 +293,7 @@ textarea.inp{min-height:96px;padding:10px 2px;resize:vertical;line-height:1.4}
 <p class="eyebrow rv" style="margin-top:6px">With love and blessings</p>
 <span class="nm rv" style="margin-top:12px">Manpreet</span><span class="sn rv">Singh Makkar</span><span class="amp rv" style="font-size:36px;margin:6px 0">&amp;</span><span class="nm rv">Harmanpreet</span><span class="sn rv">Kaur</span>
 <p class="thanks rv">We cannot wait to celebrate this day with you.</p>
-<p class="love rv">And special love from Arzoyi and Inaya</p>
+<p class="love rv">And special love from<br><b>Arzoyi and Inaya</b></p>
 <p class="foot rv">7 · 02 · 2027</p>
 </section>
 
@@ -304,17 +305,17 @@ const CONFIG = {
   bride: 'Harmanpreet Kaur', groom: 'Manpreet Singh Makkar',
   dateISO: '2027-02-07',                 // wedding day (YYYY-MM-DD)
   startTime: '10:00', endTime: '16:00',  // 24h, used for the countdown and calendar
-  address: 'Gurdwara Model Town, Jalandhar',   // calendar location
+  address: 'Gurudwara Model Town, Jalandhar',   // calendar location
   schedule: [                            // wedding-day programme, from the printed card
     { t: 'Anand Karaj', time: '10:00 AM' },
-    { at: 'At:', place: 'Gurdwara Model Town, Jalandhar' },
+    { at: 'At:', place: 'Gurudwara Model Town, Jalandhar' },
     { t: 'Welcome of Barat', time: '12:00 PM' },
     { at: 'Venue:', place: 'Konica Resorts', sub: 'Jalandhar–Phagwara Highway' },
     { t: 'Lunch', time: '2:00 PM' },
     { t: 'Doli', time: '4:00 PM' }
   ],
   maps: [
-    { label: 'Directions: Gurdwara Model Town', q: 'Gurdwara Model Town Jalandhar' },
+    { label: 'Directions: Gurudwara Model Town', q: 'Gurudwara Model Town Jalandhar' },
     { label: 'Directions: Konica Resorts', q: 'Konica Resorts Jalandhar Phagwara Highway' }
   ],
   whatsapp: ['918699904047'],   // RSVP and wishes go to this number
@@ -363,7 +364,7 @@ CONFIG.schedule.forEach(r => {
 CONFIG.maps.forEach(m => { const a = document.createElement('a'); a.className = 'btn ghost'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.q); a.textContent = m.label; $('btns').appendChild(a); });
 (function () {
   const d = CONFIG.dateISO.replace(/-/g, ''), [h, m] = CONFIG.startTime.split(':'), end = CONFIG.endTime.replace(':', '');
-  const p = new URLSearchParams({ action: 'TEMPLATE', text: 'Wedding of ' + names + ' (Anand Karaj)', dates: d + 'T' + h + m + '00/' + d + 'T' + end + '00', details: 'Anand Karaj 10:00 AM at Gurdwara Model Town, Jalandhar. Welcome of Barat 12:00 PM, Lunch 2:00 PM and Doli 4:00 PM at Konica Resorts, Jalandhar-Phagwara Highway.', location: CONFIG.address, ctz: 'Asia/Kolkata' });
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: 'Wedding of ' + names + ' (Anand Karaj)', dates: d + 'T' + h + m + '00/' + d + 'T' + end + '00', details: 'Anand Karaj 10:00 AM at Gurudwara Model Town, Jalandhar. Welcome of Barat 12:00 PM, Lunch 2:00 PM and Doli 4:00 PM at Konica Resorts, Jalandhar-Phagwara Highway.', location: CONFIG.address, ctz: 'Asia/Kolkata' });
   $('calBtn').href = 'https://calendar.google.com/calendar/render?' + p;
 })();
 
